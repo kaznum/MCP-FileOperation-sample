@@ -1,0 +1,16 @@
+{
+  "name": "mcp-sample",
+  "version": "1.0.0",
+  "description": "サンプルのMCPサーバー",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["mcp", "model-context-protocol"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}

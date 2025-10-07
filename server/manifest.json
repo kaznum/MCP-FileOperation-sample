@@ -1,0 +1,9 @@
+{
+  "name": "localfs",
+  "description": "ローカルのファイルを操作するMCPサーバー",
+  "version": "1.0.0",
+  "entry_point": "server.js",
+  "capabilities": {
+    "tools": ["list-files", "read-file"]
+  }
+}

@@ -1,0 +1,35 @@
+services:
+  mcp:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: mcp
+    volumes:
+      - ./server:/app
+      - ./data:/data
+    environment:
+      - TARGET_DIR=/data
+    stdin_open: true
+    tty: true
+    networks:
+      - mcp-network
+
+  mcp-client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: mcp-client
+    volumes:
+      - ./client:/app
+    environment:
+      - MCP_SERVER_URL=http://mcp:3000/sse
+    stdin_open: true
+    tty: true
+    networks:
+      - mcp-network
+    depends_on:
+      - mcp
+
+networks:
+  mcp-network:
+    driver: bridge
